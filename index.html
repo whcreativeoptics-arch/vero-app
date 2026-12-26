@@ -17,6 +17,11 @@
     const veroAppUrl = "https://script.google.com/macros/s/AKfycbxGl4DdB0vBF4iv2VelrzEvosKFfTZTgRshdK-i3U4atj1XO5_zFf04hnaGISmnb_S3/exec";
     window.location.replace(veroAppUrl);
   </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {}));
+    }
+  </script>
 </head>
 <body></body>
 </html>
